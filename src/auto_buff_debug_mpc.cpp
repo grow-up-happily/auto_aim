@@ -74,7 +74,7 @@ int main(int argc, char * argv[])
 
     gimbal.send(
       plan.control, plan.fire, plan.yaw, plan.yaw_vel, plan.yaw_acc, plan.pitch, plan.pitch_vel,
-      plan.pitch_acc);
+      plan.pitch_acc, 0.0f, 0.0f);
     // -------------- 调试输出 --------------
 
     nlohmann::json data;

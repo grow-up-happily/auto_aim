@@ -79,7 +79,7 @@ int main(int argc, char * argv[])
 
         gimbal.send(
           plan.control, plan.fire, plan.yaw, plan.yaw_vel, plan.yaw_acc, plan.pitch, plan.pitch_vel,
-          plan.pitch_acc);
+          plan.pitch_acc, 0.0f, 0.0f);
 
         std::this_thread::sleep_for(10ms);
       } else
@@ -131,15 +131,15 @@ int main(int argc, char * argv[])
       }
       gimbal.send(
         buff_plan.control, buff_plan.fire, buff_plan.yaw, buff_plan.yaw_vel, buff_plan.yaw_acc,
-        buff_plan.pitch, buff_plan.pitch_vel, buff_plan.pitch_acc);
+        buff_plan.pitch, buff_plan.pitch_vel, buff_plan.pitch_acc, 0.0f, 0.0f);
 
     } else
-      gimbal.send(false, false, 0, 0, 0, 0, 0, 0);
+      gimbal.send(false, false, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f);
   }
 
   quit = true;
   if (plan_thread.joinable()) plan_thread.join();
-  gimbal.send(false, false, 0, 0, 0, 0, 0, 0);
+  gimbal.send(false, false, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f);
 
   return 0;
 }

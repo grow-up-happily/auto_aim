@@ -11,8 +11,16 @@
                 "/usr/include/opencv4",
                 "/usr/include/eigen3",
                 "/opt/intel/openvino_2023.3.0/runtime/include/",
-                "/home/rm/sp_msg_25/install/sp_msgs/include/sp_msgs",
-                "/opt/ros/humble/include/**"
+                "/opt/ros/humble/include/rclcpp",
+                "/opt/ros/humble/include/std_msgs",
+                "/opt/ros/humble/include/geometry_msgs",
+                "/opt/ros/humble/include/builtin_interfaces",
+                "/opt/ros/humble/include/rcl",
+                "/opt/ros/humble/include/rcutils",
+                "/opt/ros/humble/include/rmw",
+                "/opt/ros/humble/include/rosidl_runtime_cpp",
+                "/opt/ros/humble/include/rosidl_typesupport_cpp",
+                "/opt/ros/humble/include/rosidl_typesupport_introspection_cpp"
             ],
             "compilerPath": "/usr/bin/gcc",
             "cStandard": "c17",

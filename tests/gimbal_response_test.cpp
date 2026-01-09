@@ -59,7 +59,7 @@ int main(int argc, char * argv[])
   float last_cmd_pitch_rad = 0.0f;
 
   auto send_command = [&](bool fire = false) {
-    gimbal.send(true, fire, cmd_yaw_rad, 0.0f, 0.0f, cmd_pitch_rad, 0.0f, 0.0f);
+    gimbal.send(true, fire, cmd_yaw_rad, 0.0f, 0.0f, cmd_pitch_rad, 0.0f, 0.0f, 0.0f, 0.0f);
   };
 
   auto init_angle = 0;

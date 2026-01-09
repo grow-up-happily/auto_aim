@@ -40,6 +40,8 @@ struct __attribute__((packed)) VisionToGimbal
   float pitch;
   float pitch_vel;
   float pitch_acc;
+  float vx;      // 新增
+  float vy;      // 新增
   uint16_t crc16;
 };
 
@@ -77,7 +79,7 @@ public:
 
   void send(
     bool control, bool fire, float yaw, float yaw_vel, float yaw_acc, float pitch, float pitch_vel,
-    float pitch_acc);
+    float pitch_acc, float vx, float vy);
 
   void send(io::VisionToGimbal VisionToGimbal);
 

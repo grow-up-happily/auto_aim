@@ -122,8 +122,8 @@ int main(int argc, char * argv[])
       auto plan = planner.plan(target, gs.bullet_speed);
 
       gimbal.send(
-        plan.control, plan.fire, plan.yaw, plan.yaw_vel, plan.yaw_acc, 
-        plan.pitch, plan.pitch_vel, plan.pitch_acc);
+        plan.control, plan.fire, plan.yaw, plan.yaw_vel, plan.yaw_acc,
+        plan.pitch, plan.pitch_vel, plan.pitch_acc, 0.0f, 0.0f);
 
       // 保持100Hz控制频率
       std::this_thread::sleep_for(10ms);
@@ -145,7 +145,7 @@ int main(int argc, char * argv[])
   if (track_thread.joinable()) track_thread.join();
   if (plan_thread.joinable()) plan_thread.join();
   
-  gimbal.send(false, false, 0, 0, 0, 0, 0, 0);
+  gimbal.send(false, false, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f);
   tools::logger()->info("Program exited successfully");
 
   return 0;

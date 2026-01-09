@@ -13,11 +13,11 @@ Subscribe2Nav::Subscribe2Nav()
   enemy_status_counter_(0),
   autoaim_target_counter_(0)
 {
-  enemy_status_subscription_ = this->create_subscription<sp_msgs::msg::EnemyStatusMsg>(
+  enemy_status_subscription_ = this->create_subscription<std_msgs::msg::Int8MultiArray>(
     "enemy_status", 10,
     std::bind(&Subscribe2Nav::enemy_status_callback, this, std::placeholders::_1));
 
-  autoaim_target_subscription_ = this->create_subscription<sp_msgs::msg::AutoaimTargetMsg>(
+  autoaim_target_subscription_ = this->create_subscription<std_msgs::msg::Int8MultiArray>(
     "autoaim_target", 10,
     std::bind(&Subscribe2Nav::autoaim_target_callback, this, std::placeholders::_1));
 
@@ -29,7 +29,7 @@ Subscribe2Nav::~Subscribe2Nav()
   RCLCPP_INFO(this->get_logger(), "nav_subscriber node shutting down.");
 }
 
-void Subscribe2Nav::enemy_status_callback(const sp_msgs::msg::EnemyStatusMsg::SharedPtr msg)
+void Subscribe2Nav::enemy_status_callback(const std_msgs::msg::Int8MultiArray::SharedPtr msg)
 {
   enemy_statue_queue_.clear();
   enemy_statue_queue_.push(*msg);
@@ -49,7 +49,7 @@ void Subscribe2Nav::enemy_status_callback(const sp_msgs::msg::EnemyStatusMsg::Sh
   }
 }
 
-void Subscribe2Nav::autoaim_target_callback(const sp_msgs::msg::AutoaimTargetMsg::SharedPtr msg)
+void Subscribe2Nav::autoaim_target_callback(const std_msgs::msg::Int8MultiArray::SharedPtr msg)
 {
   autoaim_target_queue_.clear();
   autoaim_target_queue_.push(*msg);
@@ -80,14 +80,12 @@ std::vector<int8_t> Subscribe2Nav::subscribe_enemy_status()
   if (enemy_statue_queue_.empty()) {
     return std::vector<int8_t>();
   }
-  sp_msgs::msg::EnemyStatusMsg msg;
+  std_msgs::msg::Int8MultiArray msg;
 
   enemy_statue_queue_.back(msg);
-  RCLCPP_INFO(
-    this->get_logger(), "Subscribe enemy_status at: %d.%09u", msg.timestamp.sec,
-    msg.timestamp.nanosec);
+  RCLCPP_INFO(this->get_logger(), "Subscribe enemy_status, size: %zu", msg.data.size());
 
-  return msg.invincible_enemy_ids;
+  return msg.data;
 }
 
 std::vector<int8_t> Subscribe2Nav::subscribe_autoaim_target()
@@ -95,14 +93,12 @@ std::vector<int8_t> Subscribe2Nav::subscribe_autoaim_target()
   if (autoaim_target_queue_.empty()) {
     return std::vector<int8_t>();
   }
-  sp_msgs::msg::AutoaimTargetMsg msg;
+  std_msgs::msg::Int8MultiArray msg;
 
   autoaim_target_queue_.back(msg);
-  RCLCPP_INFO(
-    this->get_logger(), "Subscribe autoaim_target at: %d.%09u", msg.timestamp.sec,
-    msg.timestamp.nanosec);
+  RCLCPP_INFO(this->get_logger(), "Subscribe autoaim_target, size: %zu", msg.data.size());
 
-  return msg.target_ids;
+  return msg.data;
 }
 
 }  // namespace io
